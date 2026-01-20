@@ -1,0 +1,80 @@
+# backend/create_model.py
+import pandas as pd
+import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+import joblib
+import pickle
+import base64
+
+# Create training data
+data = {
+    'url': [
+        # Legitimate (0)
+        'https://www.google.com',
+        'https://github.com',
+        'https://stackoverflow.com',
+        'https://www.python.org',
+        'https://www.microsoft.com',
+        'https://www.apple.com',
+        'https://www.amazon.com',
+        'https://www.youtube.com',
+        'https://www.facebook.com',
+        'https://www.twitter.com',
+        
+        # Phishing (1)
+        'http://secure-bank-login.com',
+        'https://verify-account-update.com/login',
+        'http://192.168.1.100/account',
+        'https://paypal-secure-verify.com',
+        'http://google-login-security.com',
+        'https://facebook-account-confirm.net',
+        'http://apple-id-verify.xyz',
+        'https://microsoft-account-update.cc',
+        'http://bankofamerica-secure-login.ru',
+        'https://chase-online-banking.gq'
+    ],
+    'label': [0]*10 + [1]*10
+}
+
+df = pd.DataFrame(data)
+
+# Simple feature extraction
+def extract_features(url):
+    features = []
+    features.append(len(url))                    # URL length
+    features.append(sum(c.isdigit() for c in url)) # Number of digits
+    features.append(1 if 'https' in url else 0)    # Has HTTPS
+    features.append(1 if 'login' in url.lower() else 0)
+    features.append(1 if 'secure' in url.lower() else 0)
+    features.append(1 if 'verify' in url.lower() else 0)
+    features.append(1 if 'account' in url.lower() else 0)
+    features.append(1 if 'bank' in url.lower() else 0)
+    features.append(1 if 'paypal' in url.lower() else 0)
+    features.append(1 if '@' in url else 0)        # Has @ symbol
+    return features
+
+X = np.array([extract_features(url) for url in df['url']])
+y = df['label'].values
+
+# Train model
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X, y)
+
+# Save model
+import os
+os.makedirs('backend/data', exist_ok=True)
+joblib.dump(model, 'backend/data/model.pkl')
+
+print("✅ Model trained and saved to backend/data/model.pkl")
+print(f"Model accuracy: {model.score(X, y):.2%}")
+
+# Also save as base64 for sharing
+with open('backend/data/model.pkl', 'rb') as f:
+    model_bytes = f.read()
+    model_b64 = base64.b64encode(model_bytes).decode('utf-8')
+    
+with open('backend/data/model_base64.txt', 'w') as f:
+    f.write(model_b64)
+    
+print(f"Model saved as base64 in backend/data/model_base64.txt")
+print(f"Base64 length: {len(model_b64)} characters")

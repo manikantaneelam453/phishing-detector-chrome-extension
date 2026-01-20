@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="styles.css">
+  <title>Phishing Detector</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><span class="shield">🛡️</span> Phishing Detector</h1>
+      <p class="subtitle">AI-powered protection</p>
+    </header>
+
+    <div class="current-site">
+      <h3>Current Site:</h3>
+      <div id="currentUrl" class="url-display">Loading...</div>
+      <div class="status" id="currentStatus">
+        <span class="status-dot"></span>
+        <span class="status-text">Analyzing...</span>
+      </div>
+    </div>
+
+    <div class="scan-section">
+      <h3>Quick Scan</h3>
+      <div class="input-group">
+        <input type="text" id="urlInput" placeholder="Enter URL to scan...">
+        <button id="scanBtn" class="btn-scan">
+          <span class="btn-icon">🔍</span> Scan
+        </button>
+      </div>
+    </div>
+
+    <div class="results">
+      <h3>Scan Results</h3>
+      <div id="resultsContainer">
+        <p class="empty-results">No scans yet. Enter a URL above.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-value" id="safeCount">0</span>
+        <span class="stat-label">Safe Sites</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="phishingCount">0</span>
+        <span class="stat-label">Phishing Detected</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="totalScans">0</span>
+        <span class="stat-label">Total Scans</span>
+      </div>
+    </div>
+
+    <div class="settings">
+      <h3>Settings</h3>
+      <label class="switch">
+        <input type="checkbox" id="autoScan" checked>
+        <span class="slider"></span>
+        <span class="switch-label">Auto-scan pages</span>
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="showWarnings" checked>
+        <span class="slider"></span>
+        <span class="switch-label">Show warnings</span>
+      </label>
+      <button id="clearHistory" class="btn-clear">Clear History</button>
+    </div>
+
+    <footer>
+      <p>Powered by Machine Learning</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

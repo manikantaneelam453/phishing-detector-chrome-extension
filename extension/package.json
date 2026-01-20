@@ -1,0 +1,27 @@
+
+{
+  "name": "phishing-detector-extension",
+  "version": "1.0.0",
+  "description": "AI-powered phishing detection browser extension with machine learning",
+  "main": "background.js",
+  "scripts": {
+    "build": "zip -r extension.zip . -x '*.git*' 'node_modules/*'",
+    "test": "echo \"No tests specified\" && exit 0",
+    "dev": "echo \"Load extension in Chrome developer mode\""
+  },
+  "keywords": [
+    "phishing",
+    "security",
+    "machine-learning",
+    "chrome-extension",
+    "cybersecurity"
+  ],
+  "author": "Phishing Detector Team",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
